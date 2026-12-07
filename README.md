@@ -4,209 +4,216 @@
 
 ### Your balance tells you what you have. Your habits reveal what you might need.
 
-**CentsibleSpends is an adaptive personal finance system designed to learn how students spend, anticipate financial risks and evaluate purchases before they happen.**
+A student-focused financial assistant designed to learn how you spend,<br>
+predict what comes next, and help you decide whether a purchase makes sense.
 
-`🧠 LEARN` · `📈 PREDICT` · `🛒 EVALUATE`
+`JAVA` &nbsp; `ILMU AI` &nbsp; `CHROME EXTENSION` &nbsp; `HACKATHON PROTOTYPE`
 
-WIX1002 · Fundamentals of Programming Hackathon · 2026/2027  
-Universiti Malaya · Track 08 — Fintech & Personal Finance
+[The difference](#what-makes-us-different) · [See it in action](#adaptive-spending-intelligence) · [Features](#core-features) · [Get started](#getting-started) · [Team](#team)
 
-[What makes us different](#what-makes-us-different) · [Adaptive intelligence](#adaptive-spending-intelligence) · [Financial warnings](#predictive-financial-insights) · [Purchase scoring](#predictive-purchase-scoring) · [Features](#core-features) · [Setup](#getting-started)
+<sub>Universiti Malaya · WIX1002 Fundamentals of Programming Hackathon · 2026/2027 · Track 08</sub>
 
 </div>
 
 ---
 
-## Overview
-
-> **Two students. RM800 each. The same RM200 purchase. One could finish the month with RM400; the other could be RM150 short.**
-
-A current balance cannot tell you everything. Students who spend heavily at the beginning of the month have different financial needs from those who spend more towards the end. Even with identical balances, their ability to afford a purchase can be very different.
-
-CentsibleSpends is built around that insight. Rather than stopping at transaction tracking, it is designed to turn financial records into a **personal spending profile**, that profile into a **forecast of future expenses**, and those forecasts into **timely warnings and personalised purchase assessments**.
-
-The website is the student's financial management hub. The Chrome extension brings the same intelligence to the point of purchase — not a separate budgeting tool, but another way to use the student's existing financial profile.
-
-> **Development note:** The website and extension prototypes are connected to the Java server. Adaptive forecasting, proactive warnings, affordability scoring, persistence and ILMU API integration are still under development. The examples below illustrate the intended system.
-
 ## What makes us different
 
-### From recording yesterday to preparing for tomorrow
+**A spending tracker tells you where your money went. CentsibleSpends is designed to help you anticipate where it may go next.**
 
-| | Tracking-only workflow | CentsibleSpends' approach |
-| :--- | :--- | :--- |
-| 🧠 **Personalisation** | Categorise past transactions | Learn *when* and *how* each student spends; update an individual profile as records accumulate. |
-| 📈 **Forecasting** | Show expenditure so far | Estimate remaining expenses and the likely month-end balance using personal spending patterns. |
-| ⚠️ **Early warnings** | Review a budget after spending | Flag predicted financial pressure on the dashboard **before** funds are depleted, without waiting for checkout. |
-| 🛒 **Purchase decisions** | Check today's balance or remaining budget | Test a specific purchase against future expenses, commitments and protected savings. |
-| 🔄 **Feedback loop** | Store completed transactions | Use confirmed expenses and forecast errors to inform the next financial assessment. |
-
-*This is a comparison of design approaches, not a benchmark against named finance applications. Other products may also offer forecasting, alerts or purchase guidance. Our distinguishing focus is bringing these capabilities together in one student-centred learning and decision cycle.*
+Instead of treating every student as having the same financial routine, it uses an evolving spending profile to guide forecasts, warnings and purchase decisions.
 
 <table>
 <tr>
-<td width="33%" valign="top">
-<h3>01 · 🧠 Learn</h3>
-<p><b>Not just a spending log.</b></p>
-<p>A profile that adapts to your behaviour — including when in the month you tend to spend most.</p>
+<td width="33%" valign="top" align="center">
+<h3>🧠 LEARN</h3>
+<b>Your habits, not just totals.</b>
+<p>Recognise when and how you spend from your own financial records.</p>
 </td>
-<td width="33%" valign="top">
-<h3>02 · 📈 Predict</h3>
-<p><b>Not just a balance.</b></p>
-<p>An estimate of what you may still need to spend, with warnings before potential shortfalls.</p>
+<td width="33%" valign="top" align="center">
+<h3>📈 PREDICT</h3>
+<b>Warnings before shortfalls.</b>
+<p>Estimate what you may still need to spend, even when you aren't shopping.</p>
 </td>
-<td width="33%" valign="top">
-<h3>03 · 🛒 Evaluate</h3>
-<p><b>Not just a budget check.</b></p>
-<p>A purchase-specific affordability assessment, explained by ILMU AI, before you commit.</p>
+<td width="33%" valign="top" align="center">
+<h3>🛒 EVALUATE</h3>
+<b>Affordability beyond price.</b>
+<p>Assess a specific purchase against your future expenses and goals.</p>
 </td>
 </tr>
 </table>
 
-<div align="center">
+| A tracking-only workflow | The CentsibleSpends approach |
+| :--- | :--- |
+| Categorises what you've spent | **Builds an individual behavioural profile** |
+| Shows what remains today | **Forecasts what may remain at month-end** |
+| Reviews past spending | **Highlights potential risks ahead of time** |
+| Checks whether you can pay | **Assesses whether the purchase fits your financial outlook** |
 
-**Every confirmed expense informs the next decision.**
+<sub>Comparison of design approaches, not a claim that other finance products lack these capabilities.</sub>
 
-</div>
+> [!NOTE]
+> **Hackathon prototype.** The website, checkout overlay and Java server are connected. Adaptive forecasting, warnings, scoring, data persistence and ILMU API integration are under development. The following examples illustrate the intended experience.
 
 ---
 
 ## Adaptive spending intelligence
 
-### 01 / LEARN — A financial profile that evolves with you
+### 01 · Learn — A profile that grows with you
 
-A fixed monthly spending limit cannot capture the timing of every student's financial needs. The planned learning engine looks beyond totals to recognise the distribution of spending across the month, recurring patterns and expense categories.
+Some students spend most of their money early in the month. Others spend more towards the end. CentsibleSpends aims to recognise those patterns rather than rely on a fixed monthly budget alone.
 
-The initial profile begins with onboarding and a spending questionnaire. As the student records more dated expenses, Java can refine its estimates from actual behaviour rather than relying solely on self-reported habits.
+<div align="center">
 
-### One month. Two spending habits. Two very different outcomes.
+<img src="assets/readme/spending-patterns.png" alt="December example: Student A starts with RM1,600 and spends RM800; Student B starts with RM1,050 and spends RM250. Both have RM800 on 16 December. Forecast expenses are RM200 and RM750. After RM200 headphones, projected month-end balances are RM400 and minus RM150." width="100%">
 
-![December timeline: Student A starts with RM1,600 and spends RM800; Student B starts with RM1,050 and spends RM250. Both have RM800 on 16 December. Forecast expenses are RM200 and RM750. After an additional RM200 purchase, their projected month-end balances are RM400 and −RM150.](assets/readme/spending-patterns.png)
+</div>
+
+<div align="center">
+
+**Same balance. Same purchase. Different financial realities.**
+
+</div>
+
+On 16 December, both students have RM800. Based on previously learned habits, Student A is forecast to need RM200 for the rest of the month, while Student B may need RM750. The same RM200 purchase leaves A with a projected **RM400 surplus** and B with a **RM150 shortfall**.
+
+<details>
+<summary><b>View the complete December calculation</b></summary>
 
 | December timeline | Student A | Student B |
 | :--- | ---: | ---: |
-| Starting money — 1 Dec | RM1,600 | RM1,050 |
-| Actual expenses — 1–15 Dec | −RM800 | −RM250 |
-| **Current balance — 16 Dec** | **RM800** | **RM800** |
-| Forecast expenses — 16–31 Dec | −RM200 | −RM750 |
+| Opening funds — 1 Dec | RM1,600 | RM1,050 |
+| Recorded expenses — 1–15 Dec | −RM800 | −RM250 |
+| **Balance — 16 Dec** | **RM800** | **RM800** |
+| Predicted expenses — 16–31 Dec | −RM200 | −RM750 |
 | Projected balance without purchase | RM600 | RM50 |
-| Proposed headphones — 16 Dec | −RM200 | −RM200 |
-| **Projected balance after purchase — 31 Dec** | **RM400** | **−RM150** |
-| Financial outlook | 🟢 Within estimated budget | 🔴 Risk of overspending |
+| Additional headphones purchase | −RM200 | −RM200 |
+| **Projected balance — 31 Dec** | **RM400** | **−RM150** |
 
-Student A typically spends more early in the month; Student B tends to spend more towards the end. Their identical mid-month balances conceal very different expected remaining expenses. Without the purchase, both are projected to stay above zero. With it, Student B faces a predicted RM150 shortfall.
+</details>
 
-> **A balance-only check sees two affordable RM200 purchases. A forward-looking check sees two different risks.**
+<sub>Fictional example. No additional income or separately reserved funds. First-half spending is already reflected in the current balance; the forecast excludes the proposed purchase.</sub>
 
-*Fictional example assuming no additional income or separately reserved funds. First-half expenses are already reflected in the current balance. Forecast expenses exclude the proposed purchase and represent illustrative estimates based on previously learned habits.*
+<details>
+<summary><b>How the adaptive learning works</b></summary>
 
-### How the learning actually works
+- **Initial profile:** onboarding and a questionnaire establish estimated spending habits before enough history is available.
+- **Learn from real records:** dated expenses reveal spending timing, categories and patterns across months.
+- **Refine the forecast:** the proposed weighted-average approach prioritises recent, sufficiently complete records.
+- **Close the feedback loop:** compare past predictions with actual expenses and incorporate confirmed records into future estimates.
 
-| Stage | What changes for the student |
-| :--- | :--- |
-| **Start with a profile** | The questionnaire supplies an initial estimate, clearly distinguished from observed behaviour. |
-| **Learn from records** | Dated expenses reveal actual spending timing and categories as sufficient data becomes available. |
-| **Update the forecast** | A proposed weighted-average approach gives more importance to recent, sufficiently complete spending records. |
-| **Review and refine** | Compare predicted expenses with actual outcomes; incorporate newly confirmed records into future estimates. |
+Missing records do not mean zero spending. Monthly totals alone cannot reveal spending timing. The illustration follows one month, but learning can use multiple months. Java updates its financial estimates; the ILMU language model is not retrained.
 
-The illustration follows one calendar month, while the learning process can use data from multiple months. A monthly total alone cannot establish spending timing. Missing records are not treated as proof of zero spending.
-
-**What makes it adaptive:** Java updates the spending profile and predictions as financial evidence changes. This is not a claim that the ILMU language model is retrained or that every forecast will be accurate.
+</details>
 
 ---
 
 ## Predictive financial insights
 
-### 02 / PREDICT — A warning before the problem, not an explanation after it
+### 02 · Predict — Be warned while there's still time to act
 
-The financial dashboard is designed to forecast the student's outlook even when they are not shopping. Instead of requiring a proposed purchase to trigger analysis, it can use the same spending profile and financial commitments to identify upcoming financial pressure.
+Your financial outlook shouldn't depend on whether you're shopping. The planned dashboard uses your profile, commitments and savings to flag potential problems before money runs short.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<h3>📊 Your spending pattern</h3>
-<p>“Your records suggest that you spend more towards the end of the month.”</p>
-<p><b>Why it matters:</b> a high balance today may be misleading if most expenses are still ahead.</p>
+<b>📊 Spending behaviour</b><br><br>
+“Your records suggest you spend more towards the end of the month.”
 </td>
 <td width="50%" valign="top">
-<h3>⚠️ Your upcoming risk</h3>
-<p>“You may have only RM50 remaining at month-end before any additional purchases.”</p>
-<p><b>Why it matters:</b> the student can reconsider optional expenses while there is still time to act.</p>
+<b>⚠️ Early financial warning</b><br><br>
+“You may have only RM50 left at month-end before any additional purchases.”
 </td>
 </tr>
 <tr>
 <td valign="top">
-<h3>🎯 Your savings protection</h3>
-<p>“Funds reserved for your savings goals are excluded from your discretionary budget.”</p>
-<p><b>Why it matters:</b> money in an account is not necessarily money available to spend.</p>
+<b>🎯 Savings protection</b><br><br>
+“Your reserved savings are excluded from your discretionary budget.”
 </td>
 <td valign="top">
-<h3>📈 Your changing outlook</h3>
-<p>“Your latest expense records suggest higher spending over the coming weeks.”</p>
-<p><b>Why it matters:</b> forecasts can respond to a changing routine instead of remaining fixed.</p>
+<b>🔄 Changing outlook</b><br><br>
+“Your recent expenses suggest higher spending over the coming weeks.”
 </td>
 </tr>
 </table>
 
-*Illustrative planned dashboard messages, not live application outputs. Forecasts depend on available records and are not guarantees.*
-
-These warnings are a core feature in their own right. A student does not need to visit a shopping website to benefit from CentsibleSpends.
+<sub>Illustrative planned dashboard insights, not live application outputs or guaranteed forecasts.</sub>
 
 ---
 
 ## Predictive purchase scoring
 
-### 03 / EVALUATE — Make the financial insight useful at the moment of decision
+### 03 · Evaluate — You can buy it. But can you afford it?
 
-Having enough money to pay for an item today is not the same as being able to afford it while meeting your upcoming needs.
+The same financial intelligence becomes a **personalised 0–100 affordability score** when a student considers buying something. Enter a price manually on the website or use the Chrome extension at a supported online checkout — before payment.
 
-CentsibleSpends is designed to make that distinction visible through a personalised **0–100 affordability score** and a plain-language explanation. The student can assess a price manually on the website or use the Chrome extension at a supported checkout — before payment.
+<div align="center">
 
-![Concept checkout card: RM199 headphones, RM250 available budget, RM51 remaining, RM300 protected savings, illustrative score 20 out of 100.](assets/readme/checkout-score.png)
+<img src="assets/readme/checkout-score.png" alt="Separate illustrative checkout concept: RM199 headphones, RM250 available budget, RM51 remaining, RM300 protected savings, preliminary score 20 out of 100." width="100%">
 
-| What the assessment considers | Why it matters |
-| :--- | :--- |
-| 💰 Current funds | Establishes the student's actual financial position. |
-| 🎯 Protected savings | Keeps reserved goal funds out of discretionary spending. |
-| 📋 Unpaid financial commitments | Accounts for money already needed for obligations. |
-| 📈 Predicted upcoming expenses | Looks ahead using the student's individual spending profile, avoiding double-counting commitments. |
-| 🛒 Proposed purchase | Measures how this specific decision affects the projected balance. |
+</div>
 
-**Java calculates. ILMU explains. The student decides.**
+The assessment considers available funds, protected savings, unpaid commitments, forecast expenses (without double-counting) and the proposed price.
 
-The planned Java engine computes the score and financial warning from the supplied figures. ILMU explains those results and relevant risks rather than inventing the score. If ILMU is unavailable, the Java assessment remains useful on its own.
+> **Java calculates. ILMU explains. The student decides.**
 
-Checking a price does not create an expense. Only after a purchase is confirmed does it become part of the financial record and inform the next forecast.
+ILMU is intended to explain the Java assessment in everyday language, not invent the score. If AI is unavailable, the Java assessment is designed to remain useful. Only a confirmed purchase becomes an expense record.
 
-*The checkout graphic is a separate fictional concept using a preliminary budget-only score of 20/100. It is not the final predictive formula, a live screenshot or a score for either student in the December example.*
+<sub>The graphic is a separate fictional budget-only concept; its 20/100 score is not the final predictive formula or a score for either student above.</sub>
 
 ---
 
 ## Core features
 
-### One financial system, not a collection of disconnected tools
+One financial system, with different ways to use it.
 
-Each supporting feature has a role in the learning and decision cycle. The current prototype and intended functionality are distinguished below.
+<table>
+<tr>
+<td width="50%" valign="top">
+<b>💻 Personal finance dashboard</b><br>
+Manage income, dated expenses, balances, categories and financial insights in one place.
+</td>
+<td width="50%" valign="top">
+<b>🎯 Multiple savings goals</b><br>
+Set individual targets, track progress and protect funds already reserved for goals.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<b>🧾 Smart onboarding</b><br>
+Establish the initial financial profile and spending habits through guided setup.
+</td>
+<td valign="top">
+<b>🛍️ Browser purchase assistant</b><br>
+Detect supported checkouts and bring personal financial context to shopping.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<b>✨ ILMU-powered explanations</b><br>
+Make financial predictions and assessments easier to understand.
+</td>
+<td valign="top">
+<b>📁 Local records &amp; reports</b><br>
+Retain financial history across sessions and generate spending summaries.
+</td>
+</tr>
+</table>
 
-| Feature | Current prototype | How it supports the intended experience |
-| :--- | :--- | :--- |
-| **Financial onboarding** | Four-stage onboarding and questionnaire | Establish the student's initial financial and behavioural profile. |
-| **Personal dashboard** | Dashboard interface | Display evolving spending insights, projected balances and proactive warnings. |
-| **Income and expense management** | Expense recording interface | Supply the dated records that update available funds and teach the forecast engine. |
-| **Savings goals** | Multiple savings goals interface | Protect money set aside for individual goals when assessing discretionary spending. |
-| **Adaptive profiles and forecasting** | Questionnaire and illustrative December scenario | Refine personal predictions from recorded financial history. |
-| **Affordability assessment** | Checkout detection, candidate amount extraction, overlay and Java amount validation | Turn the same forecast into a purchase-specific decision aid through the website or extension. |
-| **ILMU AI explanations** | Initial Playground testing | Translate financial calculations into understandable, personalised guidance. |
-| **Reports and local storage** | Under development | Retain records across sessions and summarise financial activity using Java text files. |
-| **Console interface** | Under development | Provide Scanner-based access to the same Java financial logic. |
-
-Optional enhancements include screenshot-assisted financial onboarding (with student confirmation), AI-assisted checkout amount detection, manual extension assessment, international currency support and expanded cross-website compatibility.
-
----
+<sub>Intended feature set. See the development roadmap for implementation status. A Scanner-based console will share the same Java engine.</sub>
 
 ## How it works
 
-### A continuous learning cycle, with purchase evaluation when needed
+<div align="center">
+
+**Record → Learn → Predict → Warn or Evaluate → Record again**
+
+</div>
+
+The website, extension and planned console interface share a Java financial engine. Financial warnings operate independently of shopping; purchase evaluation uses the same forecasts when needed.
+
+<details>
+<summary><b>Explore the system workflow</b></summary>
 
 ```mermaid
 flowchart TD
@@ -232,9 +239,9 @@ flowchart TD
     style G fill:#594825,stroke:#d4aa65,color:#ffffff
 ```
 
-The planned Java financial engine is shared by the website, Chrome extension and Scanner-based console. The dashboard and forecasts can operate without a checkout; a purchase assessment is an optional extension of the same intelligence. Financial calculations, business rules, data management and AI communication are designed to remain in Java.
+All core financial calculations, business rules, data management and AI communication are designed to stay in Java. The website and extension handle user interaction. Only confirmed purchases enter the financial ledger.
 
----
+</details>
 
 <details>
 <summary><b>Technology and sustainability</b></summary>
@@ -254,9 +261,14 @@ The planned Java financial engine is shared by the website, Chrome extension and
 
 </details>
 
+---
+
 ## Getting started
 
-> **Development status:** The website, Java server and Chrome extension have been connected. Financial features, forecasting and ILMU API integration are still planned or under development.
+**Requirements:** Java JDK 25 · Git · VS Code with Extension Pack for Java · Google Chrome.
+
+<details>
+<summary><b>First-time setup and branch configuration</b></summary>
 
 ### 1. Install the tools
 
@@ -316,7 +328,7 @@ If you encounter conflicts, coordinate with the team before resolving them.
 
 </details>
 
-## Running the application
+</details>
 
 ### Website
 
@@ -366,7 +378,8 @@ Empty directories may not appear after cloning; Git does not track empty folders
 
 </details>
 
-## Contributing
+<details>
+<summary><b>Contributing and Git workflow</b></summary>
 
 Work on your assigned branch, not `main`. Before starting, save or commit existing changes and confirm that your working tree is clean:
 
@@ -402,9 +415,16 @@ Push to your own branch:
 
 Discuss shared class and method changes before editing them. Coordinate merges into `main`, and never force push or overwrite another member's work.
 
+</details>
+
+---
+
 ## Development roadmap
 
-### Implemented prototype foundations
+The prototype foundations are in place. The next milestone is integrating the adaptive financial engine, forecasts, score and ILMU API. Expand each stage for the full checklist.
+
+<details>
+<summary><b>Implemented prototype foundations</b></summary>
 
 - [x] GitHub setup and Java environment
 - [x] Java HTTP server foundation
@@ -420,7 +440,10 @@ Discuss shared class and method changes before editing them. Coordinate merges i
 - [x] Java checkout amount validation
 - [x] Initial ILMU Playground testing
 
-### In development
+</details>
+
+<details>
+<summary><b>In development</b></summary>
 
 - [ ] Java financial management classes
 - [ ] Adaptive spending profiles and expense forecasting
@@ -434,7 +457,10 @@ Discuss shared class and method changes before editing them. Coordinate merges i
 - [ ] Financial reports
 - [ ] Complete frontend-to-backend integration
 
-### Planned enhancements
+</details>
+
+<details>
+<summary><b>Planned enhancements</b></summary>
 
 - [ ] AI-assisted checkout amount detection
 - [ ] Manual assessment through the extension popup
@@ -442,13 +468,18 @@ Discuss shared class and method changes before editing them. Coordinate merges i
 - [ ] International currency support
 - [ ] Expanded cross-website compatibility
 
-### Final delivery
+</details>
+
+<details>
+<summary><b>Final delivery</b></summary>
 
 - [ ] End-to-end testing
 - [ ] Rubric compliance verification
 - [ ] Project report and UML diagram
 - [ ] Demonstration video
 - [ ] Final submission
+
+</details>
 
 <details>
 <summary><b>Privacy and API security</b></summary>
