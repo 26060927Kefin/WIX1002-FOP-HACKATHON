@@ -18,28 +18,31 @@ The aim is to help students understand the impact of a purchase before they make
 
 ## Adaptive spending intelligence
 
-![Two students with the same RM800 balance and RM200 proposed purchase have different projected financial outcomes based on their spending habits.](assets/readme/spending-patterns.png)
+![December spending timeline: Student A starts with RM1,600 and Student B with RM1,050. Both have RM800 on 16 December. After forecast expenses and a proposed RM200 headphone purchase, their projected balances on 31 December are RM400 and −RM150 respectively.](assets/readme/spending-patterns.png)
 
-Having the same amount of money does not necessarily mean having the same spending capacity.
+Having enough money to buy something does not necessarily mean you can afford it. Follow two students through December to see how their spending habits affect the same purchasing decision.
 
-Both students have **RM800 remaining** and are considering the same **RM200 purchase**. However, their spending habits result in different forecasts.
-
-| | Student A | Student B |
+| December timeline | Student A | Student B |
 | :--- | ---: | ---: |
-| Current balance | RM800 | RM800 |
-| Predicted upcoming expenses | −RM200 | −RM750 |
-| Proposed purchase | −RM200 | −RM200 |
-| **Projected month-end balance** | **RM400** | **−RM150** |
+| **1 Dec — Starting money** | **RM1,600** | **RM1,050** |
+| 1–15 Dec — Recorded expenses | −RM800 | −RM250 |
+| **16 Dec — Current balance** | **RM800** | **RM800** |
+| 16–31 Dec — Forecast expenses | −RM200 | −RM750 |
+| 31 Dec — Projected balance without purchase | RM600 | RM50 |
+| Proposed headphones purchase on 16 Dec | −RM200 | −RM200 |
+| **31 Dec — Projected balance with purchase** | **RM400** | **−RM150** |
 
-Student A is expected to remain within budget, while Student B risks overspending.
+**Learn.** Student A usually spends more at the beginning of the month, while Student B usually spends more towards the end. Their different starting amounts and recorded expenses bring both to the same RM800 balance on 16 December.
+
+**Predict.** Based on their previously learned spending habits, CentsibleSpends forecasts another RM200 in expenses for Student A and RM750 for Student B before the end of December.
+
+**Evaluate.** Both are considering the same RM200 wireless headphones. Student A is projected to finish the month with RM400, within the estimated budget. Student B would face a projected RM150 shortfall, so CentsibleSpends would warn of potential overspending.
 
 **Same balance. Same purchase. Different predicted affordability.**
 
-CentsibleSpends is designed to learn from recorded expenses, identify individual spending patterns and refine its predictions as more financial records become available.
+The initial spending profile is based on a questionnaire. As sufficient dated historical expense records become available, Java will update its forecasts using a proposed weighted-average approach that gives more importance to recent spending. The system is designed to refine its estimates over time, rather than relying on the current balance alone.
 
-The initial spending profile is based on a questionnaire. As sufficient historical data becomes available, Java will update its predictions using a weighted-average approach that prioritises recent spending.
-
-*Illustrative example using fictional data. Weeks 1–2 represent recorded expenses, while Weeks 3–4 represent predicted expenses. The proposed purchase is additional.*
+*Fictional December scenario. Expenses from 1–15 December are already deducted from the current balance; expenses from 16–31 December are forecasts based on previously learned habits. No additional income or separately reserved funds are assumed. The headphones are not included in the forecast expenses. Forecasts are estimates, not guaranteed outcomes.*
 
 ## Predictive checkout scoring
 
