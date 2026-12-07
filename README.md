@@ -18,17 +18,28 @@ The aim is to help students understand the impact of a purchase before they make
 
 ## Adaptive spending intelligence
 
-![Student A has an RM1,400 allowance and spends RM800 in Weeks 1–2. Student B has an RM850 allowance and spends RM250. Both have RM600 entering Week 3. After a new RM200 purchase and forecast expenses of RM200 or RM750, their projected month-end balances are RM200 and −RM350.](assets/readme/spending-patterns.png)
+![Two students with the same RM800 balance and RM200 proposed purchase have different projected financial outcomes based on their spending habits.](assets/readme/spending-patterns.png)
 
-Both students typically spend RM1,000 per month, but their monthly allowances differ. At the beginning of Week 3, Student A has RM1,400 − RM800 = RM600, while Student B has RM850 − RM250 = RM600.
+Having the same amount of money does not necessarily mean having the same spending capacity.
 
-Both are considering an additional RM200 purchase. Based on their historical habits, Student A is forecast to spend RM150 + RM50 = RM200 in Weeks 3–4; Student B is forecast to spend RM250 + RM500 = RM750. Their projected month-end balances after checkout are therefore RM600 − RM200 − RM200 = RM200 and RM600 − RM200 − RM750 = −RM350, respectively.
+Both students have **RM800 remaining** and are considering the same **RM200 purchase**. However, their spending habits result in different forecasts.
 
-This fictional example assumes no additional income or separately reserved funds; the proposed purchase is not included in the forecast expenses. Weeks 1–2 are recorded spending, while Weeks 3–4 are estimates.
+| | Student A | Student B |
+| :--- | ---: | ---: |
+| Current balance | RM800 | RM800 |
+| Predicted upcoming expenses | −RM200 | −RM750 |
+| Proposed purchase | −RM200 | −RM200 |
+| **Projected month-end balance** | **RM400** | **−RM150** |
 
-**Same balance, same purchase, different predicted affordability.**
+Student A is expected to remain within budget, while Student B risks overspending.
 
-The initial profile comes from a questionnaire and available financial records. As sufficiently complete, dated expenses or consistent periodic summaries are added, Java updates the profile using a proposed weighted-average approach that gives more importance to recent spending. Past forecasts can be compared with actual expenses. Monthly totals alone cannot reveal when spending occurred.
+**Same balance. Same purchase. Different predicted affordability.**
+
+CentsibleSpends is designed to learn from recorded expenses, identify individual spending patterns and refine its predictions as more financial records become available.
+
+The initial spending profile is based on a questionnaire. As sufficient historical data becomes available, Java will update its predictions using a weighted-average approach that prioritises recent spending.
+
+*Illustrative example using fictional data. Weeks 1–2 represent recorded expenses, while Weeks 3–4 represent predicted expenses. The proposed purchase is additional.*
 
 ## Predictive checkout scoring
 
@@ -242,16 +253,49 @@ Discuss shared class and method changes before editing them. Coordinate merges i
 
 ## Development roadmap
 
+### Implemented
+
 - [x] GitHub setup and Java environment
-- [x] Java, website and extension connectivity
+- [x] Java HTTP server foundation
+- [x] Four-stage financial onboarding interface
+- [x] Multiple savings goals interface
+- [x] Spending behaviour questionnaire
+- [x] Financial dashboard
+- [x] Expense recording interface
+- [x] Universal checkout detection prototype
+- [x] Automatic checkout amount extraction
+- [x] Checkout assessment overlay
+- [x] Chrome extension-to-Java communication
+- [x] Java checkout amount validation
 - [x] Initial ILMU Playground testing
-- [ ] Java class architecture and console menu
-- [ ] Financial onboarding, records and savings goals
+
+### In development
+
+- [ ] Java financial management classes
 - [ ] Adaptive spending profiles and expense forecasting
-- [ ] Affordability score, checkout warnings and demo store
-- [ ] ILMU API integration, error fallback and reply logging
-- [ ] Dashboard, file handling and reports
-- [ ] End-to-end testing, documentation and submission
+- [ ] Affordability scoring algorithm
+- [ ] Affordability score visualisation
+- [ ] Permanent financial data storage
+- [ ] Scanner-based console menu
+- [ ] ILMU API integration and personalised explanations
+- [ ] Financial reports
+- [ ] Complete frontend-to-backend integration
+
+### Planned enhancements
+
+- [ ] AI-assisted checkout amount detection
+- [ ] Manual assessment through the extension popup
+- [ ] Screenshot-assisted financial onboarding
+- [ ] International currency support
+- [ ] Expanded cross-website compatibility
+
+### Final delivery
+
+- [ ] End-to-end testing
+- [ ] Rubric compliance verification
+- [ ] Project report and UML diagram
+- [ ] Demonstration video
+- [ ] Final submission
 
 <details>
 <summary><b>Privacy and API security</b></summary>
