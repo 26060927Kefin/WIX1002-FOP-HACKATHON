@@ -48,6 +48,106 @@ server.createContext("/", exchange -> {
     exchange.getResponseBody().write(bytes);
     exchange.close();
 });
+// Temporary checkout assessment endpoint
+// Financial algorithms will be integrated later
+
+server.createContext("/api/assess", exchange -> {
+
+    String response;
+    int statusCode;
+
+    if (!exchange.getRequestMethod().equals("POST")) {
+
+        statusCode = 405;
+
+        response =
+            "{\"message\":\"POST required.\"}";
+
+    } else {
+
+        byte[] requestBody =
+            exchange.getRequestBody().readNBytes(129);
+
+        String amount = new String(
+    requestBody,
+    StandardCharsets.UTF_8
+)
+.replace('\u00A0', ' ')
+.replace('\u202F', ' ')
+.replaceAll("\\s+", " ")
+.trim();
+
+// Support currency appearing after the amount
+if (amount.matches("(?i).+\\s*(RM|MYR)$")) {
+
+    amount = "RM " + amount
+        .replaceFirst("(?i)\\s*(RM|MYR)$", "")
+        .trim();
+
+}
+
+        if (requestBody.length > 128 ||
+            !amount.matches(
+                "(?i)^(RM|MYR)\\s*(\\d{1,9}|\\d{1,3}(,\\d{3}){1,2})(\\.\\d{1,2})?$"
+            )) {
+
+            statusCode = 400;
+
+            response =
+                "{\"message\":\"Please enter a valid RM amount.\"}";
+
+        } else {
+
+            String numericAmount = amount
+                .replaceFirst("(?i)^(RM|MYR)\\s*", "")
+                .replace(",", "");
+
+            double price =
+                Double.parseDouble(numericAmount);
+
+            if (price <= 0) {
+
+                statusCode = 400;
+
+                response =
+                    "{\"message\":\"Amount must be greater than zero.\"}";
+
+            } else {
+
+                System.out.println(
+                    "Checkout amount received: RM" + price
+                );
+
+                statusCode = 200;
+
+                response =
+                    "{\"status\":\"pending\"," +
+                    "\"currency\":\"MYR\"," +
+                    "\"amount\":" + price + "}";
+
+            }
+
+        }
+
+    }
+
+    byte[] bytes =
+        response.getBytes(StandardCharsets.UTF_8);
+
+    exchange.getResponseHeaders().set(
+        "Content-Type",
+        "application/json; charset=UTF-8"
+    );
+
+    exchange.sendResponseHeaders(
+        statusCode, bytes.length
+    );
+
+    exchange.getResponseBody().write(bytes);
+
+    exchange.close();
+
+});
         server.start();
 
         System.out.println("CentsibleSpends server started!");
