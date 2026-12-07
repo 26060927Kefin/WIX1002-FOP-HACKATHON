@@ -18,9 +18,13 @@ The aim is to help students understand the impact of a purchase before they make
 
 ## Adaptive spending intelligence
 
-![Student A spends RM600, RM200, RM150 and RM50 across four weeks. Student B spends RM100, RM150, RM250 and RM500. Their projected post-purchase balances are RM200 and negative RM350 respectively.](assets/readme/spending-patterns.png)
+![Student A has an RM1,400 allowance and spends RM800 in Weeks 1–2. Student B has an RM850 allowance and spends RM250. Both have RM600 entering Week 3. After a new RM200 purchase and forecast expenses of RM200 or RM750, their projected month-end balances are RM200 and −RM350.](assets/readme/spending-patterns.png)
 
-Both students enter Week 3 with RM600 available after reserving savings and essential commitments. Both want to spend RM200. Assuming their historical patterns continue, Student A expects RM200 in remaining expenses, while Student B expects RM750. These forecasts exclude commitments already reserved.
+Both students typically spend RM1,000 per month, but their monthly allowances differ. At the beginning of Week 3, Student A has RM1,400 − RM800 = RM600, while Student B has RM850 − RM250 = RM600.
+
+Both are considering an additional RM200 purchase. Based on their historical habits, Student A is forecast to spend RM150 + RM50 = RM200 in Weeks 3–4; Student B is forecast to spend RM250 + RM500 = RM750. Their projected month-end balances after checkout are therefore RM600 − RM200 − RM200 = RM200 and RM600 − RM200 − RM750 = −RM350, respectively.
+
+This fictional example assumes no additional income or separately reserved funds; the proposed purchase is not included in the forecast expenses. Weeks 1–2 are recorded spending, while Weeks 3–4 are estimates.
 
 **Same balance, same purchase, different predicted affordability.**
 
