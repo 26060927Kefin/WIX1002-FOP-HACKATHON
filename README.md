@@ -4,89 +4,84 @@
 
 WIX1002 · Fundamentals of Programming Hackathon · 2026/2027
 
-[Overview](#overview) · [How it works](#how-it-works) · [Setup](#getting-started) · [Contributing](#contributing) · [Team](#team)
+[Overview](#overview) · [Core features](#core-features) · [How it works](#how-it-works) · [Setup](#getting-started) · [Contributing](#contributing) · [Team](#team)
 
 </div>
 
 ## Overview
 
-Having enough money to buy something doesn't always mean you can afford it. As students, we all spend differently: some of us spend most of our allowance in the first week, while others spend more towards the end of the month.
+**CentsibleSpends is an adaptive personal finance system for students.** It brings income, expenses, savings goals and spending habits into one dashboard. The question it aims to answer is simple: after setting money aside for commitments and savings, how much will I have left at the end of the month?
 
-We're building **CentsibleSpends** to account for those differences. It learns from recorded expenses, builds an individual spending profile and forecasts upcoming expenses. At a supported online checkout, it uses these estimates to assess the proposed purchase on a 0–100 affordability scale, with an explanation from ILMU AI.
+The website is the starting point for day-to-day money management. As students record expenses, the planned forecasting engine will update their outlook and flag a likely shortfall even when they are not shopping. Students considering a purchase will also be able to check its effect by entering a price on the website or using the Chrome extension at a supported checkout.
 
-The aim is to help students understand the impact of a purchase before they make it, not to decide for them.
+## Core features
+
+| Feature | Prototype today | Planned capability |
+| --- | --- | --- |
+| Onboarding and dashboard | Four-stage onboarding, a spending questionnaire and a financial dashboard | Use saved financial records to keep the dashboard current. |
+| Income and expenses | Expense recording interface | Record income and expenses locally and update the available balance. |
+| Savings protection | Interface for setting multiple savings goals | Reserve savings and commitments before calculating spendable funds. |
+| Adaptive spending profiles | Questionnaire captures initial spending habits | Refine each profile from recorded expenses, giving more weight to recent patterns. |
+| Forecasts and warnings | December example below illustrates the forecast | Update the month-end projection as records change and warn of a possible shortfall directly on the dashboard. |
+| Affordability checks | Extension detects supported checkouts, extracts the amount and displays an overlay. Java validates the amount. | Score a proposed purchase from 0–100 using either a manually entered website price or a checkout amount. A simulated checkout supports the planned testing workflow. |
+| ILMU explanations | Initial ILMU Playground testing | Explain the Java result in everyday language. Keep the Java score and warning available if ILMU is unavailable. |
+| Local reports and console | In development | Generate reports from local records and offer a Scanner-based menu using the same Java financial logic. |
 
 ## Adaptive spending intelligence
 
-![December spending timeline: Student A starts with RM1,600 and Student B with RM1,050. Both have RM800 on 16 December. After forecast expenses and a proposed RM200 headphone purchase, their projected balances on 31 December are RM400 and −RM150 respectively.](assets/readme/spending-patterns.png)
+![December timeline: Student A starts with RM1,600 and spends RM800; Student B starts with RM1,050 and spends RM250. Both have RM800 on 16 December. Forecast expenses are RM200 and RM750. After an additional RM200 purchase, their projected month-end balances are RM400 and −RM150.](assets/readme/spending-patterns.png)
 
-Having enough money to buy something does not necessarily mean you can afford it. Follow two students through December to see how their spending habits affect the same purchasing decision.
+The example follows two students through December, from their starting money to a proposed purchase on 16 December.
 
 | December timeline | Student A | Student B |
 | :--- | ---: | ---: |
-| **1 Dec — Starting money** | **RM1,600** | **RM1,050** |
-| 1–15 Dec — Recorded expenses | −RM800 | −RM250 |
-| **16 Dec — Current balance** | **RM800** | **RM800** |
-| 16–31 Dec — Forecast expenses | −RM200 | −RM750 |
-| 31 Dec — Projected balance without purchase | RM600 | RM50 |
-| Proposed headphones purchase on 16 Dec | −RM200 | −RM200 |
-| **31 Dec — Projected balance with purchase** | **RM400** | **−RM150** |
+| Starting money (1 Dec) | RM1,600 | RM1,050 |
+| Actual expenses (1–15 Dec) | −RM800 | −RM250 |
+| **Current balance (16 Dec)** | **RM800** | **RM800** |
+| Forecast expenses (16–31 Dec) | −RM200 | −RM750 |
+| Projected balance without purchase | RM600 | RM50 |
+| Proposed headphones (16 Dec) | −RM200 | −RM200 |
+| **Projected balance after purchase (31 Dec)** | **RM400** | **−RM150** |
 
-**Learn.** Student A usually spends more at the beginning of the month, while Student B usually spends more towards the end. Their different starting amounts and recorded expenses bring both to the same RM800 balance on 16 December.
+**Learn → Predict → Evaluate.** Student A typically spends more early in the month, while Student B spends more towards the end. CentsibleSpends is designed to learn these patterns from recorded expenses and use them to forecast upcoming expenses. Despite having the same current balance, the two students face different financial consequences from the same purchase.
 
-**Predict.** Based on their previously learned spending habits, CentsibleSpends forecasts another RM200 in expenses for Student A and RM750 for Student B before the end of December.
+This fictional example assumes no additional income or separately reserved funds. First-half expenses have already been deducted from the starting money; the proposed purchase is not included in forecast expenses. Forecasts are illustrative estimates based on previously learned habits.
 
-**Evaluate.** Both are considering the same RM200 wireless headphones. Student A is projected to finish the month with RM400, within the estimated budget. Student B would face a projected RM150 shortfall, so CentsibleSpends would warn of potential overspending.
-
-**Same balance. Same purchase. Different predicted affordability.**
-
-The initial spending profile is based on a questionnaire. As sufficient dated historical expense records become available, Java will update its forecasts using a proposed weighted-average approach that gives more importance to recent spending. The system is designed to refine its estimates over time, rather than relying on the current balance alone.
-
-*Fictional December scenario. Expenses from 1–15 December are already deducted from the current balance; expenses from 16–31 December are forecasts based on previously learned habits. No additional income or separately reserved funds are assumed. The headphones are not included in the forecast expenses. Forecasts are estimates, not guaranteed outcomes.*
+The initial profile comes from a questionnaire and available financial records. With sufficient dated historical data, Java is designed to refine forecasts using a weighted-average approach that gives more importance to recent spending. The illustration follows one calendar month; learning can use records from multiple months.
 
 ## Predictive checkout scoring
 
 ![Concept checkout card: RM199 headphones, RM250 available budget, RM51 remaining, RM300 protected savings, illustrative score 20 out of 100.](assets/readme/checkout-score.png)
 
-Java calculates the score using available funds, protected savings, financial commitments, forecast expenses and the proposed purchase amount. ILMU explains the calculated results and potential risks; it does not invent the score.
+The planned Java calculator will score the purchase using available funds, protected savings, financial commitments, forecast expenses and the proposed purchase amount. ILMU will explain the Java result and the factors behind it.
 
 *Both illustrations use fictional data. The 20/100 score is a preliminary budget-only example, not the final predictive formula or a live application screenshot.*
 
 ## How it works
 
+The diagram shows the intended workflow. A new financial record updates the forecast whether or not the student checks a price.
+
 ```mermaid
 flowchart TD
-    A[Financial onboarding] --> B[Spending behaviour profile]
-    B --> C[Expense forecast]
-    C --> D[Java affordability calculator]
-    A --> D
-    E[Checkout amount] --> D
-    D --> F[Affordability score]
-    F --> G[ILMU explanation]
-    F --> H[Chrome extension]
-    G --> H
-    H --> I[Student decision]
-    I --> J[Confirmed expense records]
-    J --> B
-    style B fill:#244d40,stroke:#568b76,color:#ffffff
-    style C fill:#244d40,stroke:#568b76,color:#ffffff
-    style F fill:#244d40,stroke:#568b76,color:#ffffff
+    A[Onboarding and spending questionnaire] --> B[Initial spending profile]
+    A --> C[Balance, commitments and savings goals]
+    D[Record income or confirm an expense] --> C
+    D -->|Recorded expenses| B
+    B --> E[Forecast upcoming expenses]
+    C --> F[Project month-end balance]
+    E --> F
+    F --> G[Dashboard outlook and shortfall warnings]
+    G -->|Continue tracking| D
+    H[Manual website price or Chrome checkout] --> I[Optional Java affordability check]
+    F --> I
+    I --> J[Score and Java warning]
+    J --> K[ILMU explanation when available]
+    J --> L[Student decision]
+    K --> L
+    L -->|Record a completed purchase| D
 ```
 
-The adaptive component updates Java's financial estimates; we are not retraining the ILMU language model. The student retains the final purchasing decision. Only confirmed purchases and other recorded expenses enter the learning cycle.
-
-<details>
-<summary><b>Supporting features</b></summary>
-
-- Financial onboarding and spending questionnaire
-- Personal dashboard, income and expense management
-- Savings goal protection and local financial reports
-- Optional screenshot-assisted data entry, with user confirmation
-- Manual purchase evaluation and a simulated checkout for testing
-- Java-based score and warning fallback when ILMU is unavailable
-- Scanner-based console menu sharing the same financial logic
-
-</details>
+Java will update the spending profile from recorded expenses. Trying a price leaves the ledger unchanged. Screenshot-assisted entry, with student confirmation, is a planned onboarding enhancement.
 
 <details>
 <summary><b>Technology and sustainability</b></summary>
