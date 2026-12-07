@@ -2,34 +2,1317 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>CentsibleSpends</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CentsibleSpends | Getting Started</title>
+
+    <style>
+        :root {
+            --background: #101916;
+            --surface: #192821;
+            --border: #35483f;
+            --accent: #a6cbb9;
+            --text: #e1eee7;
+            --muted: #9eb8aa;
+            --warning: #d4aa65;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--background);
+            color: var(--text);
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 28px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -1.2px;
+        }
+
+        .status {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .status::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: var(--warning);
+        }
+
+        .status.connected::before {
+            background: var(--accent);
+        }
+
+        .layout {
+            max-width: 1100px;
+            margin: 65px auto;
+            padding: 0 30px;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            align-items: center;
+            gap: 75px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .intro h1 {
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            margin: 20px 0;
+        }
+
+        .intro h1 span {
+            color: var(--accent);
+        }
+
+        .intro p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .pillars {
+            margin-top: 35px;
+            display: flex;
+            gap: 20px;
+            color: var(--accent);
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            padding: 36px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .progress {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .progress-step {
+            padding-top: 10px;
+            border-top: 3px solid var(--border);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .progress-step.active {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        h2 {
+            margin: 12px 0;
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .description {
+            margin-bottom: 28px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 20px 0 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            font: inherit;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        input::placeholder {
+            color: var(--muted);
+        }
+
+        .option {
+            position: relative;
+            padding: 18px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .option.selected {
+            border-color: var(--accent);
+            background: rgba(166, 203, 185, 0.05);
+        }
+
+        .option strong {
+            font-size: 14px;
+        }
+
+        .option p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 7px 0 0;
+        }
+
+        .option-status {
+            float: right;
+            font-size: 10px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .option.unavailable {
+            opacity: 0.65;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 9px;
+            background: var(--accent);
+            color: var(--background);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #c3ded0;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .secondary-button:hover {
+            background: var(--border);
+        }
+
+        .button-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 12px;
+        }
+
+        .privacy {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+            margin: 25px 0 0;
+        }
+
+        #financeStep {
+            display: none;
+        }
+
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 11px;
+            padding: 30px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 22px;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin: 25px auto;
+                padding: 0 20px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+        }
+        /* Compact layout for shorter desktop screens */
+@media (min-width: 801px) and (max-height: 950px) {
+
+    header {
+        padding: 18px 40px;
+    }
+
+    .layout {
+        margin: 24px auto;
+        gap: 60px;
+    }
+
+    .card {
+        padding: 28px;
+    }
+
+    .progress {
+        margin-bottom: 22px;
+    }
+
+    .description {
+        margin-bottom: 18px;
+    }
+
+    .option {
+        padding: 14px;
+    }
+
+    label {
+        margin-top: 15px;
+    }
+
+    footer {
+        padding: 15px;
+    }
+}
+
+/* Multiple savings goals */
+
+#goalStep {
+    display: none;
+}
+
+.goal-card {
+    padding: 20px;
+    margin-bottom: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.goal-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--accent);
+}
+
+.remove-goal {
+    width: auto;
+    padding: 8px 12px;
+    margin: 0;
+    background: transparent;
+    color: var(--warning);
+    border: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.remove-goal:hover {
+    background: var(--border);
+}
+
+.goal-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.add-goal {
+    background: transparent;
+    color: var(--accent);
+    border: 1px dashed var(--accent);
+    margin-top: 5px;
+}
+
+.add-goal:hover {
+    background: var(--border);
+}
+
+.skip-button {
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.skip-button:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+#goalMessage {
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+@media (max-width: 480px) {
+    .goal-fields {
+        grid-template-columns: 1fr;
+    }
+}
+/* Spending behaviour questionnaire */
+
+#habitStep {
+    display: none;
+}
+
+.habit-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin: 10px 0;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.habit-option:hover {
+    border-color: var(--accent);
+}
+
+.habit-option:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(166, 203, 185, 0.05);
+}
+
+.habit-option input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+.habit-option strong {
+    font-size: 13px;
+}
+
+
+select {
+    width: 100%;
+    padding: 14px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font: inherit;
+    color-scheme: dark;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--accent);
+}
+
+
+
+
+#habitMessage {
+    color: var(--accent);
+    font-size: 13px;
+    line-height: 1.7;
+}
+/* Financial input explanations */
+
+.field-help {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+
+
+
+
+#otherCategoryContainer {
+    margin-top: 16px;
+    animation: revealField 0.25s ease;
+}
+
+@keyframes revealField {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+    </style>
 </head>
+
 <body>
 
-    <h1>CentsibleSpends</h1>
-    <p>Smarter spending. Brighter futures.</p>
+    <header>
+        <div class="logo">CentsibleSpends.</div>
+        <div class="status" id="serverStatus">
+            Connecting to Java...
+        </div>
+    </header>
 
-    <button onclick="testConnection()">
-        Test Java Connection
+    <main class="layout">
+
+        <section class="intro">
+
+            <div class="eyebrow">
+                A smarter approach to spending
+            </div>
+
+            <h1>
+                Your money.<br>
+                Your future.<br>
+                <span>Your decisions.</span>
+            </h1>
+
+            <p>
+                Understand how you spend, anticipate upcoming
+                expenses and discover the financial impact
+                of a purchase before checking out.
+            </p>
+
+            <div class="pillars">
+                <span>01 Learn</span>
+                <span>02 Predict</span>
+                <span>03 Evaluate</span>
+            </div>
+
+        </section>
+
+        <section class="card">
+
+            <div class="progress">
+                <div class="progress-step active" id="progress1">
+                    01 Profile
+                </div>
+                <div class="progress-step" id="progress2">
+                    02 Finances
+                </div>
+                <div class="progress-step" id="progress3">
+    03 Goals
+</div>
+                <div class="progress-step" id="progress4">
+                    04 Habits
+                </div>
+            </div>
+
+            <!-- STEP 1: PERSONAL PROFILE -->
+
+            <form id="profileStep">
+
+                <div class="eyebrow">Step 01 / 04</div>
+
+                <h2>Let's get to know you.</h2>
+
+                <p class="description">
+                    Build a financial profile that reflects
+                    the way you live and spend.
+                </p>
+
+                <label for="studentName">
+                    What should we call you?
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Your preferred name"
+                    maxlength="60"
+                    required
+                >
+
+                <label>Choose your setup method</label>
+
+                <div class="option selected">
+                    <span class="option-status">SELECTED</span>
+                    <strong>Quick setup</strong>
+
+                    <p>
+                        Enter your financial information manually.
+                    </p>
+                </div>
+
+                <div class="option unavailable">
+                    <span class="option-status">PLANNED</span>
+                    <strong>Smart setup</strong>
+
+                    <p>
+                        Use financial screenshots to assist
+                        with onboarding.
+                    </p>
+                </div>
+
+                <button type="submit">
+                    Continue &rarr;
+                </button>
+
+            </form>
+
+            <!-- STEP 2: FINANCIAL INFORMATION -->
+
+            <form id="financeStep">
+                <div class="eyebrow">Step 02 / 04</div>
+                <h2>Understand your finances.</h2>
+                <p class="description" id="greeting"></p>
+
+                <label for="allowance">Monthly allowance (RM)</label>
+                <input type="number" id="allowance" placeholder="0.00"
+                    min="0" step="0.01" required>
+
+                <label for="otherIncome">Other monthly income (RM) — optional</label>
+                <p class="field-help" id="incomeHelp">Part-time jobs or other income. Leave blank if none.</p>
+                <input type="number" id="otherIncome" placeholder="0.00"
+                    min="0" step="0.01" aria-describedby="incomeHelp">
+
+                <label for="availableFunds">How much money do you have right now? (RM)</label>
+                <p class="field-help" id="fundsHelp">Include bank balances, cash, e-wallets and money set aside for savings. Exclude future income.</p>
+                <input type="number" id="availableFunds" placeholder="0.00"
+                    min="0" step="0.01" required aria-describedby="fundsHelp">
+
+                <label for="essentialExpenses">Essential expenses left this month (RM)</label>
+                <p class="field-help" id="essentialsHelp">Food, rent, transport and bills you still need to pay. Exclude savings and optional purchases.</p>
+                <input type="number" id="essentialExpenses" placeholder="0.00"
+                    min="0" step="0.01" required aria-describedby="essentialsHelp">
+
+                <div class="button-row">
+                    <button type="button" class="secondary-button" id="backButton">Back</button>
+                    <button type="submit">Continue &rarr;</button>
+                </div>
+            </form>
+<!-- STEP 3: MULTIPLE SAVINGS GOALS -->
+
+<form id="goalStep">
+
+    <div class="eyebrow">Step 03 / 04</div>
+
+    <h2>Make room for your goals.</h2>
+
+    <p class="description">
+        Add any goals you are saving for. Money already saved will be protected.
+    </p>
+
+    <div id="goalsContainer"></div>
+
+    <button
+        type="button"
+        class="add-goal"
+        id="addGoalButton"
+    >
+        + Add another goal
     </button>
 
-    <p id="result">Not connected yet.</p>
+    <div class="button-row">
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="goalBackButton"
+        >
+            Back
+        </button>
+
+        <button type="submit">
+            Continue &rarr;
+        </button>
+
+    </div>
+
+    <button
+        type="button"
+        class="skip-button"
+        id="skipGoalButton"
+    >
+        No savings goals yet? Skip for now.
+    </button>
+
+    <p id="goalMessage" role="status"></p>
+
+</form>
+<!-- STEP 4: SPENDING BEHAVIOUR -->
+
+<form id="habitStep">
+
+    <div class="eyebrow">Step 04 / 04</div>
+
+    <h2>Let's understand your habits.</h2>
+
+    <p class="description">
+        A few quick questions to personalise your spending estimates.
+    </p>
+
+    <label>
+        When do you usually spend the most?
+    </label>
+
+    <label class="habit-option">
+
+        <input
+            type="radio"
+            name="spendingPattern"
+            value="early"
+            required
+        >
+
+        <span>
+            <strong>Beginning of the month</strong>
+        </span>
+
+    </label>
+
+    <label class="habit-option">
+
+        <input
+            type="radio"
+            name="spendingPattern"
+            value="middle"
+        >
+
+        <span>
+            <strong>Middle of the month</strong>
+        </span>
+
+    </label>
+
+    <label class="habit-option">
+
+        <input
+            type="radio"
+            name="spendingPattern"
+            value="late"
+        >
+
+        <span>
+            <strong>End of the month</strong>
+        </span>
+
+    </label>
+
+    <label class="habit-option">
+
+        <input
+            type="radio"
+            name="spendingPattern"
+            value="even"
+        >
+
+        <span>
+            <strong>Throughout the month</strong>
+        </span>
+
+    </label>
+
+    <label class="habit-option">
+
+        <input
+            type="radio"
+            name="spendingPattern"
+            value="unsure"
+        >
+
+        <span>
+            <strong>I'm not sure yet</strong>
+        </span>
+
+    </label>
+
+    <label for="shoppingFrequency">
+        How often do you shop online?
+    </label>
+
+    <select id="shoppingFrequency" required>
+
+        <option value="" disabled selected>
+            Select your shopping frequency
+        </option>
+
+        <option value="rarely">
+            Rarely
+        </option>
+
+        <option value="monthly">
+            Once or twice a month
+        </option>
+
+        <option value="weekly">
+            Once or twice a week
+        </option>
+
+        <option value="frequently">
+            Several times a week
+        </option>
+
+        <option value="unsure">
+            Not sure
+        </option>
+
+    </select>
+
+    <label for="mainCategory">
+        Which category do you usually spend the most on?
+    </label>
+
+    <select id="mainCategory" required>
+
+        <option value="" disabled selected>
+            Select a category
+        </option>
+
+        <option value="food">Food and beverages</option>
+        <option value="shopping">Shopping</option>
+        <option value="transport">Transportation</option>
+        <option value="entertainment">Entertainment</option>
+        <option value="education">Education</option>
+        <option value="other">Other</option>
+        <option value="unsure">Not sure</option>
+
+    </select>
+    <div id="otherCategoryContainer" style="display: none;">
+
+    <label for="otherCategory">
+        Please specify
+    </label>
+
+    <input
+        type="text"
+        id="otherCategory"
+        placeholder="e.g. Healthcare, subscriptions"
+        maxlength="100"
+        pattern=".*\S.*"
+    >
+
+</div>
+
+    <label for="remainingExpenseEstimate">
+        Other expected spending this month (RM) — optional
+    </label>
+
+    <input
+        type="number"
+        id="remainingExpenseEstimate"
+        placeholder="0.00"
+        min="0"
+        step="0.01"
+    >
+
+    <p class="field-help" style="margin-top: 8px;">Exclude essentials and savings already entered. Leave blank if unsure.</p>
+
+    <p class="field-help" style="margin-top: 18px;">Your estimates will improve as you record more expenses.</p>
+
+    <div class="button-row">
+
+        <button
+            type="button"
+            class="secondary-button"
+            id="habitBackButton"
+        >
+            Back
+        </button>
+
+        <button type="submit">
+            Complete setup &rarr;
+        </button>
+
+    </div>
+
+    <p id="habitMessage" role="status"></p>
+
+</form>
+            <p class="privacy">
+                Development prototype. Please use fictional data.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        TEAM CODERS &nbsp; / &nbsp;
+        UNIVERSITI MALAYA &nbsp; / &nbsp;
+        WIX1002
+    </footer>
 
     <script>
-        async function testConnection() {
+
+        // Temporary profile held in browser memory
+        const profile = {};
+
+        const profileStep =
+            document.getElementById("profileStep");
+
+        const financeStep =
+            document.getElementById("financeStep");
+
+        // Verify the existing Java backend connection
+        async function checkConnection() {
+
+            const status =
+                document.getElementById("serverStatus");
+
             try {
                 const response = await fetch("/health");
 
-                const message = await response.text();
+                if (!response.ok) {
+                    throw new Error("Connection failed");
+                }
 
-                document.getElementById("result")
-                    .textContent = message;
+                status.textContent = "Backend connected";
+                status.classList.add("connected");
 
             } catch (error) {
-                document.getElementById("result")
-                    .textContent = "Connection failed.";
+
+                status.textContent = "Backend disconnected";
+                status.classList.remove("connected");
             }
         }
+
+        checkConnection();
+
+        // Move from Step 1 to Step 2
+        profileStep.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const nameInput =
+                document.getElementById("studentName");
+
+            profile.name = nameInput.value.trim();
+
+            if (profile.name === "") {
+                nameInput.focus();
+                return;
+            }
+
+            document.getElementById("greeting").textContent =
+                "Hi " + profile.name +
+                ", let's start with a quick overview of your money.";
+
+            profileStep.style.display = "none";
+            financeStep.style.display = "block";
+
+            document.getElementById("progress2")
+                .classList.add("active");
+        });
+
+        // Return to Step 1 without clearing input
+        document.getElementById("backButton")
+            .addEventListener("click", function() {
+
+                financeStep.style.display = "none";
+                profileStep.style.display = "block";
+
+                document.getElementById("progress2")
+                    .classList.remove("active");
+            });
+
+        // Savings goals interface
+
+const goalStep = document.getElementById("goalStep");
+
+const goalsContainer =
+    document.getElementById("goalsContainer");
+
+const addGoalButton =
+    document.getElementById("addGoalButton");
+
+const goalMessage =
+    document.getElementById("goalMessage");
+
+const MAX_GOALS = 20;
+
+
+// Collect financial information and open Step 3
+
+financeStep.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    profile.allowance = Number(
+        document.getElementById("allowance").value
+    );
+
+    profile.otherIncome = Number(
+        document.getElementById("otherIncome").value
+    );
+
+    profile.availableFunds = Number(
+        document.getElementById("availableFunds").value
+    );
+
+    profile.essentialExpenses = Number(
+        document.getElementById("essentialExpenses").value
+    );
+
+    financeStep.style.display = "none";
+    goalStep.style.display = "block";
+
+    document.getElementById("progress3")
+        .classList.add("active");
+
+    goalMessage.textContent = "";
+
+});
+
+
+// Create a new savings goal input card
+
+function addGoalCard() {
+
+    if (goalsContainer.children.length >= MAX_GOALS) {
+        return;
+    }
+
+    const card = document.createElement("div");
+
+    card.className = "goal-card";
+
+    card.innerHTML = `
+        <div class="goal-card-header">
+
+            <strong class="goal-number">
+                Savings goal
+            </strong>
+
+            <button
+                type="button"
+                class="remove-goal"
+            >
+                Remove
+            </button>
+
+        </div>
+
+        <label>
+            Goal name
+
+            <input
+                type="text"
+                class="goal-name"
+                placeholder="e.g. New laptop"
+                maxlength="100"
+                required
+            >
+        </label>
+
+        <div class="goal-fields">
+
+            <label>
+                Target amount (RM)
+
+                <input
+                    type="number"
+                    class="goal-target"
+                    placeholder="0.00"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </label>
+
+            <label>
+                Already saved (RM)
+
+                <input
+    type="number"
+    class="goal-saved"
+    placeholder="0.00"
+    min="0"
+    step="0.01"
+    required
+>
+            </label>
+
+        </div>
+
+        <label>
+            Target date (optional)
+
+            <input
+                type="date"
+                class="goal-date"
+            >
+        </label>
+    `;
+
+    // Remove this particular input card
+
+    card.querySelector(".remove-goal")
+        .addEventListener("click", function() {
+
+            card.remove();
+            updateGoalNumbers();
+            goalMessage.textContent = "";
+
+        });
+
+    card.addEventListener("input", function() {
+        goalMessage.textContent = "";
+    });
+
+    goalsContainer.appendChild(card);
+
+    updateGoalNumbers();
+
+}
+
+
+// Update the numbering of each card
+
+function updateGoalNumbers() {
+
+    const cards =
+        goalsContainer.querySelectorAll(".goal-card");
+
+    for (let i = 0; i < cards.length; i++) {
+
+        cards[i].querySelector(".goal-number")
+            .textContent = "Savings goal " + (i + 1);
+
+    }
+
+    addGoalButton.disabled = cards.length >= MAX_GOALS;
+
+}
+
+
+// Add another goal when the button is clicked
+
+addGoalButton.addEventListener("click", addGoalCard);
+
+
+// Display one goal card initially
+
+addGoalCard();
+
+
+// Return to Step 2
+
+document.getElementById("goalBackButton")
+    .addEventListener("click", function() {
+
+        goalStep.style.display = "none";
+        financeStep.style.display = "block";
+
+        document.getElementById("progress3")
+            .classList.remove("active");
+
+    });
+
+
+// Spending behaviour form
+
+const habitStep =
+    document.getElementById("habitStep");
+
+
+// Navigate from savings goals to spending habits
+
+function openHabitStep() {
+
+    goalStep.style.display = "none";
+    habitStep.style.display = "block";
+
+    document.getElementById("progress4")
+        .classList.add("active");
+
+    document.getElementById("habitMessage")
+        .textContent = "";
+
+}
+
+
+// Collect raw savings goal inputs
+
+goalStep.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const cards =
+        goalsContainer.querySelectorAll(".goal-card");
+
+    const goals = [];
+
+    for (let i = 0; i < cards.length; i++) {
+
+        const goal = {
+
+            name: cards[i]
+                .querySelector(".goal-name")
+                .value.trim(),
+
+            targetAmount: Number(
+                cards[i].querySelector(".goal-target").value
+            ),
+
+            currentSavings: Number(
+                cards[i].querySelector(".goal-saved").value
+            ),
+
+            targetDate: cards[i]
+                .querySelector(".goal-date").value
+
+        };
+
+        if (goal.name === "") {
+
+            goalMessage.textContent =
+                "Please enter a name for each goal.";
+
+            return;
+
+        }
+
+        goals.push(goal);
+
+    }
+
+    profile.savingsGoals = goals;
+
+    openHabitStep();
+
+});
+
+
+// Skip savings goals
+
+document.getElementById("skipGoalButton")
+    .addEventListener("click", function() {
+
+        profile.savingsGoals = [];
+
+        openHabitStep();
+
+    });
+
+
+// Return from Step 4 to Step 3
+
+document.getElementById("habitBackButton")
+    .addEventListener("click", function() {
+
+        habitStep.style.display = "none";
+        goalStep.style.display = "block";
+
+        document.getElementById("progress4")
+            .classList.remove("active");
+
+    });
+
+
+// Collect spending behaviour questionnaire answers
+
+habitStep.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const expenseEstimate =
+        document.getElementById("remainingExpenseEstimate")
+            .value;
+
+    profile.spendingHabits = {
+
+        spendingPattern: document.querySelector(
+            'input[name="spendingPattern"]:checked'
+        ).value,
+
+        shoppingFrequency: document
+            .getElementById("shoppingFrequency").value,
+
+        mainCategory: document
+    .getElementById("mainCategory").value,
+
+otherCategory: document
+    .getElementById("mainCategory").value === "other"
+        ? document.getElementById("otherCategory").value.trim()
+        : null,
+
+        remainingExpenseEstimate:
+            expenseEstimate === ""
+                ? null
+                : Number(expenseEstimate)
+
+    };
+
+    document.getElementById("habitMessage")
+        .textContent =
+            "Setup complete for this session. Java saving is not connected yet.";
+
+});
+// Show additional input when Other is selected
+
+document.getElementById("mainCategory")
+    .addEventListener("change", function() {
+
+        const container =
+            document.getElementById("otherCategoryContainer");
+
+        const otherInput =
+            document.getElementById("otherCategory");
+
+        if (this.value === "other") {
+
+            container.style.display = "block";
+            otherInput.required = true;
+
+        } else {
+
+            container.style.display = "none";
+            otherInput.required = false;
+            otherInput.value = "";
+
+        }
+
+    });
     </script>
 
 </body>
