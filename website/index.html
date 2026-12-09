@@ -578,6 +578,39 @@ select:focus {
         @media(max-width:760px) { .purchase-grid { grid-template-columns:1fr; gap:16px; } .purchase-heading { flex-wrap:wrap; } }
         @media(max-width:360px) { .purchase-outlook { grid-template-columns:1fr; } }
         @media(prefers-reduced-motion:reduce) { #webPurchaseFill { transition:none; } }
+
+        /* Adaptive intelligence and proactive forecast (Java-supplied data only). */
+        .intel-panel { margin:16px 0; padding:24px; }
+        .intel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+        .intel-heading h2 { font-size:26px; margin:8px 0 0; }
+        .intel-heading button { width:auto; margin:0; font-size:13px; padding:10px 14px; flex-shrink:0; }
+        .intel-heading button:disabled { opacity:.55; cursor:wait; }
+        .intel-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-top:20px; }
+        .intel-block { min-width:0; border:1px solid var(--border); background:var(--background); border-radius:13px; padding:18px; }
+        .intel-block h3 { font-size:22px; margin:12px 0 8px; overflow-wrap:anywhere; }
+        .intel-block p { overflow-wrap:anywhere; }
+        .intel-chart { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:18px 0 8px; }
+        .intel-week { min-width:0; text-align:center; display:flex; flex-direction:column; gap:7px; align-items:center; font-size:11px; color:var(--muted); }
+        .intel-week strong { font-size:11px; color:var(--accent); overflow-wrap:anywhere; max-width:100%; }
+        .intel-track { width:72%; max-width:45px; height:86px; display:flex; align-items:flex-end; background:transparent; border:1px dashed var(--border); border-radius:5px; overflow:hidden; }
+        .intel-track > div { width:100%; height:0; background:#82b39d; border-radius:4px 4px 0 0; transition:height .3s ease; }
+        .intel-chart[data-ready="true"] .intel-track { border-style:solid; background:var(--surface); }
+        .intel-forecast-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:14px; }
+        .intel-forecast-grid > div { background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:12px; min-width:0; }
+        .intel-forecast-grid strong { display:block; font-size:23px; margin-top:8px; overflow-wrap:anywhere; }
+        .intel-warning { border:1px solid var(--border); background:var(--surface); border-radius:10px; padding:12px; margin-top:14px; }
+        .intel-warning strong { color:var(--muted); font-size:13px; }
+        .intel-warning[data-level="HIGH"] { border-color:#ed969a; }
+        .intel-warning[data-level="HIGH"] strong { color:#ed969a; }
+        .intel-warning[data-level="MEDIUM"] { border-color:var(--warning); }
+        .intel-warning[data-level="MEDIUM"] strong { color:var(--warning); }
+        .intel-warning[data-level="LOW"] { border-color:#82c9ad; }
+        .intel-warning[data-level="LOW"] strong { color:#82c9ad; }
+        .intel-note { margin-top:14px; color:var(--warning); }
+        .intel-panel button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+        @media(max-width:760px) { .intel-grid { grid-template-columns:1fr; } .intel-heading { flex-wrap:wrap; } .intel-panel { padding:16px; } }
+        @media(max-width:390px) { .intel-forecast-grid { grid-template-columns:1fr; } .intel-block { padding:12px; } }
+        @media(prefers-reduced-motion:reduce) { .intel-track > div { transition:none; } }
     </style>
 </head>
 
@@ -978,7 +1011,7 @@ select:focus {
         <section class="dashboard-panel budget-panel" aria-label="Estimated spending budget">
             <span class="metric-label">Estimated spending budget</span>
             <strong class="metric-value pending" id="dashboardBudget">Pending</strong>
-            <p class="dash-note">Available when financial analysis is connected.</p>
+            <p class="dash-note" id="intelBudgetNote">Available when financial analysis is connected.</p>
         </section>
         <div class="dashboard-metrics">
             <div class="metric"><span class="metric-label">Current funds</span><strong class="metric-value" id="dashboardFunds">—</strong></div>
@@ -1001,6 +1034,51 @@ select:focus {
                 <div id="dashboardGoals"></div>
             </section>
         </div>
+        <section class="dashboard-panel intel-panel" aria-labelledby="intelHeading">
+            <div class="intel-heading">
+                <div>
+                    <div class="eyebrow">01 Learn &nbsp; / &nbsp; 02 Predict</div>
+                    <h2 id="intelHeading">Your spending intelligence</h2>
+                    <p class="dash-note">Understand your spending habits and spot potential financial pressure before it happens.</p>
+                </div>
+                <button type="button" id="intelRefresh" class="secondary-button">Refresh outlook</button>
+            </div>
+            <p id="intelStatus" class="dash-note intel-note" role="status">Awaiting financial analysis from Java.</p>
+            <div class="intel-grid">
+                <div class="intel-block">
+                    <div class="eyebrow">Learned spending pattern</div>
+                    <h3 id="intelPattern">Awaiting spending history</h3>
+                    <p class="dash-note" id="intelPatternAdvice">Your questionnaire is the starting point. Recorded expenses will help Java refine the spending profile.</p>
+                    <div class="intel-chart" id="intelChart" data-ready="false" aria-label="Weekly spending chart">
+                        <div class="intel-week"><strong id="intelWeekValue1">—</strong><div class="intel-track" aria-hidden="true"><div id="intelWeekBar1"></div></div><span>Week 1</span></div>
+                        <div class="intel-week"><strong id="intelWeekValue2">—</strong><div class="intel-track" aria-hidden="true"><div id="intelWeekBar2"></div></div><span>Week 2</span></div>
+                        <div class="intel-week"><strong id="intelWeekValue3">—</strong><div class="intel-track" aria-hidden="true"><div id="intelWeekBar3"></div></div><span>Week 3</span></div>
+                        <div class="intel-week"><strong id="intelWeekValue4">—</strong><div class="intel-track" aria-hidden="true"><div id="intelWeekBar4"></div></div><span>Week 4</span></div>
+                    </div>
+                    <p class="dash-note" id="intelChartBasis">No weekly spending breakdown available yet.</p>
+                    <div class="dash-row"><span>Forecast confidence</span><span id="intelConfidence">Pending</span></div>
+                    <div class="dash-row"><span>Forecast source</span><span id="intelSource">Pending</span></div>
+                </div>
+                <div class="intel-block">
+                    <div class="eyebrow">Month-end forecast</div>
+                    <h3>Look ahead before spending</h3>
+                    <p class="dash-note">Your outlook without making another proposed purchase.</p>
+                    <div class="intel-forecast-grid">
+                        <div><span class="metric-label">Predicted remaining optional expenses</span><strong id="intelExpenses">—</strong></div>
+                        <div><span class="metric-label">Projected unreserved balance</span><strong id="intelBalance">—</strong></div>
+                    </div>
+                    <div class="intel-warning" id="intelWarning" data-level="PENDING">
+                        <strong id="intelWarningTitle">Financial outlook pending</strong>
+                        <p class="dash-note" id="intelWarningMessage">Java will provide your warning level and message once it has the required financial data.</p>
+                    </div>
+                    <div class="purchase-insight">
+                        <strong>✦ ILMU Personal Insight</strong>
+                        <p class="dash-note" id="intelInsight">Personalised guidance will appear when the AI integration is available.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="dash-note">Forecasts are estimates, not guarantees. Your local session inputs are not yet synchronised with Java.</p>
+        </section>
         <section class="dashboard-panel purchase-panel" aria-labelledby="webPurchaseHeading">
             <div class="purchase-heading">
                 <div>
@@ -1610,6 +1688,7 @@ document.getElementById("mainCategory")
             document.getElementById("dashboard").hidden = false;
             document.title = "CentsibleSpends | Dashboard";
             document.getElementById("dashboardWelcome").focus({preventScroll: true});
+            refreshIntelligence();
             window.scrollTo(0, 0);
         }
 
@@ -1891,6 +1970,145 @@ document.getElementById("mainCategory")
         expenseForm.addEventListener("submit", () => resetWebPurchase());
         document.getElementById("expenseRecords").addEventListener("click", event => {
             if (event.target.closest("button")) resetWebPurchase();
+        });
+
+        // Proposed GET /api/dashboard contract; Java is the sole source of financial predictions.
+        // Until session-profile synchronisation is implemented, do not present server values as personal.
+        const intel = id => document.getElementById(id);
+        const intelRefresh = intel("intelRefresh");
+        let intelRevision = 0;
+        let intelController = null;
+        const intelMetrics = {dashboardBudget:"estimatedSpendingBudget", dashboardProtected:"protectedSavings", dashboardForecast:"predictedExpenses"};
+
+        function resetIntelligence(message = "Awaiting financial analysis from Java.") {
+            intelRevision++;
+            if (intelController) intelController.abort();
+            intelController = null;
+            intelRefresh.disabled = false;
+            intelRefresh.textContent = "Refresh outlook";
+            intel("intelStatus").textContent = message;
+            intel("intelPattern").textContent = "Awaiting spending history";
+            intel("intelPatternAdvice").textContent = "Your questionnaire is the starting point. Recorded expenses will help Java refine the spending profile.";
+            intel("intelChart").dataset.ready = "false";
+            for (let i = 1; i <= 4; i++) {
+                intel("intelWeekValue" + i).textContent = "—";
+                intel("intelWeekBar" + i).style.height = "0%";
+            }
+            intel("intelChartBasis").textContent = "No weekly spending breakdown available yet.";
+            intel("intelConfidence").textContent = "Pending";
+            intel("intelSource").textContent = "Pending";
+            intel("intelExpenses").textContent = "—";
+            intel("intelBalance").textContent = "—";
+            intel("intelBalance").style.color = "";
+            intel("intelWarning").dataset.level = "PENDING";
+            intel("intelWarningTitle").textContent = "Financial outlook pending";
+            intel("intelWarningMessage").textContent = "Java will provide your warning level and message once it has the required financial data.";
+            intel("intelInsight").textContent = "Personalised guidance will appear when the AI integration is available.";
+            for (const id of Object.keys(intelMetrics)) {
+                intel(id).textContent = "Pending";
+                intel(id).classList.add("pending");
+            }
+            intel("intelBudgetNote").textContent = "Available when financial analysis is connected.";
+        }
+
+        function intelText(value, fallback = "Unavailable") {
+            return typeof value === "string" && value.trim() ? value.trim() : fallback;
+        }
+
+        function renderIntelligence(data) {
+            if (String(data.status).trim().toLowerCase() !== "success" || data.profileSynced !== true) {
+                intel("intelStatus").textContent = intelText(data.message, "Financial outlook pending. Your session profile is not yet synchronised with Java.");
+                return;
+            }
+            if (String(data.currency).toUpperCase() !== "MYR") throw new Error("The dashboard did not return MYR data.");
+            intel("intelPattern").textContent = intelText(data.spendingPattern, "Spending pattern not yet known");
+            intel("intelPatternAdvice").textContent = intelText(data.patternAdvice, "No additional spending-pattern guidance available.");
+            intel("intelConfidence").textContent = intelText(data.confidence);
+            intel("intelSource").textContent = intelText(data.forecastSource);
+            const weekly = Array.isArray(data.weeklySpending) && data.weeklySpending.length === 4
+                ? data.weeklySpending.map(webPurchaseNumber) : null;
+            const basis = intelText(data.weeklySpendingBasis, "");
+            if (weekly && weekly.every(value => value !== null && value >= 0) && basis) {
+                const max = Math.max(...weekly, 1);
+                for (let i = 0; i < 4; i++) {
+                    intel("intelWeekValue" + (i + 1)).textContent = formatMoney(weekly[i]);
+                    // Chart geometry only; no financial prediction is calculated in JavaScript.
+                    intel("intelWeekBar" + (i + 1)).style.height = (weekly[i] / max * 100) + "%";
+                }
+                intel("intelChart").dataset.ready = "true";
+                intel("intelChartBasis").textContent = basis;
+            }
+            const forecast = webPurchaseNumber(data.predictedExpenses);
+            const balance = webPurchaseNumber(data.projectedBalanceWithoutPurchase);
+            intel("intelExpenses").textContent = forecast !== null && forecast >= 0 ? formatMoney(forecast) : "Unavailable";
+            intel("intelBalance").textContent = balance === null ? "Unavailable" : formatMoney(balance);
+            if (balance !== null) intel("intelBalance").style.color = balance < 0 ? "#ed969a" : "var(--accent)";
+            const level = intelText(data.warningLevel, "").toUpperCase();
+            const titles = { LOW:"Low financial risk", MEDIUM:"Limited financial cushion", HIGH:"Financial pressure detected" };
+            if (Object.hasOwn(titles, level)) {
+                intel("intelWarning").dataset.level = level;
+                intel("intelWarningTitle").textContent = titles[level];
+            } else {
+                intel("intelWarningTitle").textContent = "Warning level unavailable";
+            }
+            intel("intelWarningMessage").textContent = intelText(data.warningMessage, "No warning explanation provided by Java.");
+            intel("intelInsight").textContent = intelText(data.aiExplanation, "AI insight unavailable. Java's outlook is shown independently.");
+            for (const [id, field] of Object.entries(intelMetrics)) {
+                const number = webPurchaseNumber(data[field]);
+                if (number !== null && (id === "dashboardBudget" || number >= 0)) {
+                    intel(id).textContent = formatMoney(number);
+                    intel(id).classList.remove("pending");
+                }
+            }
+            intel("intelBudgetNote").textContent = "Server-provided estimate, subject to your recorded financial information.";
+            intel("intelStatus").textContent = "Java financial outlook received.";
+        }
+
+        async function refreshIntelligence() {
+            resetIntelligence("Checking for a Java financial outlook…");
+            const revision = intelRevision;
+            const controller = new AbortController();
+            intelController = controller;
+            let timedOut = false;
+            const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 30000);
+            intelRefresh.disabled = true;
+            intelRefresh.textContent = "Checking…";
+            try {
+                const response = await fetch("/api/dashboard", {
+                    headers: { Accept: "application/json" }, cache: "no-store", signal: controller.signal
+                });
+                if (revision !== intelRevision) return;
+                // The current server's root handler may return index.html for unknown endpoints.
+                if (response.status === 404 || !(response.headers.get("Content-Type") || "").includes("application/json")) {
+                    intel("intelStatus").textContent = "Dashboard API not connected yet. Financial forecasts and warnings are pending.";
+                    return;
+                }
+                const data = await response.json();
+                if (revision !== intelRevision) return;
+                if (!response.ok || !data || typeof data !== "object" || Array.isArray(data)) {
+                    throw new Error(intelText(data?.message, "Financial outlook unavailable."));
+                }
+                renderIntelligence(data);
+            } catch (error) {
+                if (revision !== intelRevision) return;
+                intel("intelStatus").textContent = timedOut ? "Dashboard request timed out. Try refreshing the outlook." :
+                    error instanceof TypeError ? "Could not connect to Java. Check whether the server is running." :
+                    intelText(error.message, "Financial outlook unavailable.");
+            } finally {
+                clearTimeout(timeout);
+                if (revision === intelRevision) {
+                    intelController = null;
+                    intelRefresh.disabled = false;
+                    intelRefresh.textContent = "Refresh outlook";
+                }
+            }
+        }
+
+        intelRefresh.addEventListener("click", refreshIntelligence);
+        document.getElementById("editSetupButton").addEventListener("click", () => resetIntelligence());
+        expenseForm.addEventListener("submit", () => resetIntelligence("Session expenses changed. Save and synchronise them with Java before relying on a new forecast."));
+        document.getElementById("expenseRecords").addEventListener("click", event => {
+            if (event.target.closest("button")) resetIntelligence("Session expenses changed. Save and synchronise them with Java before relying on a new forecast.");
         });
     </script>
 
