@@ -256,6 +256,8 @@ All core financial calculations, business rules, data management and AI communic
 | Data and reports | Local text files |
 | Collaboration | Git & GitHub |
 
+The planned Java backend uses an abstract `Transaction` parent class with `Income` and `Expense` subclasses. Both override `getBalanceImpact()` so the financial engine can process transactions polymorphically through a plain `Transaction[]` array with a separate counter. Custom exception handling will validate financial records and handle invalid inputs safely.
+
 **SDG 4 — Quality Education:** develop financial literacy by helping students understand spending habits and the consequences of everyday decisions.  
 **SDG 12 — Responsible Consumption and Production:** encourage more deliberate consumption by showing the possible financial impact of purchases before payment.
 
@@ -446,6 +448,8 @@ The prototype foundations are in place. The next milestone is integrating the ad
 <summary><b>In development</b></summary>
 
 - [ ] Java financial management classes
+- [ ] Transaction inheritance and polymorphism
+- [ ] Custom financial exception handling
 - [ ] Adaptive spending profiles and expense forecasting
 - [ ] Dashboard-based proactive financial warnings
 - [ ] Affordability scoring algorithm
