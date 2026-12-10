@@ -1555,7 +1555,7 @@ document.getElementById("habitBackButton")
 
 // Collect spending behaviour questionnaire answers
 
-habitStep.addEventListener("submit", function(event) {
+habitStep.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -1594,7 +1594,75 @@ otherCategory: document
 
     };
 
+    const habitMessage = document.getElementById("habitMessage");
+const submitButton = habitStep.querySelector('button[type="submit"]');
+
+if (submitButton.disabled) return;
+
+submitButton.disabled = true;
+habitMessage.textContent = "Connecting your financial profile...";
+
+try {
+
+    const lines = [
+        "name=" + profile.name,
+        "availableFunds=" + profile.availableFunds,
+        "essentialExpenses=" + profile.essentialExpenses,
+        "pattern=" + profile.spendingHabits.spendingPattern
+    ];
+
+    if (profile.spendingHabits.remainingExpenseEstimate !== null) {
+
+        lines.push(
+            "estimate=" +
+            profile.spendingHabits.remainingExpenseEstimate
+        );
+
+    }
+
+    for (const goal of profile.savingsGoals) {
+
+        if (/[|\r\n]/.test(goal.name)) {
+            throw new Error("Please remove pipe or newline characters from goal names.");
+        }
+
+        lines.push(
+            "goal=" + goal.name + "|" +
+            goal.targetAmount + "|" +
+            goal.currentSavings
+        );
+
+    }
+
+    const response = await fetch("/api/profile", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain; charset=UTF-8"
+        },
+        body: lines.join("\n"),
+        signal: AbortSignal.timeout(10000)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.status !== "saved") {
+        throw new Error(data.message || "Profile synchronisation failed.");
+    }
+
+    habitMessage.textContent = "";
+
     showDashboard();
+
+} catch (error) {
+
+    habitMessage.textContent =
+        "Could not save profile: " + error.message;
+
+} finally {
+
+    submitButton.disabled = false;
+
+}
 
 });
 document.getElementById("otherCategory").addEventListener("input", function() {
@@ -1708,6 +1776,63 @@ document.getElementById("mainCategory")
             window.scrollTo(0, 0);
         });
     
+        let expenseSyncQueue = Promise.resolve();
+let expenseSyncRevision = 0;
+
+function syncExpenseHistory() {
+
+    const revision = ++expenseSyncRevision;
+
+    const lines = profile.expenses.map(function(expense) {
+
+        return "expense=" +
+            expense.date + "|" +
+            expense.category + "|" +
+            expense.amount.toFixed(2) + "|" +
+            (expense.essential ? "essential" : "optional");
+
+    });
+
+    expenseMessage.textContent = "Synchronising expenses with Java...";
+
+    expenseSyncQueue = expenseSyncQueue.then(async function() {
+
+        try {
+
+            const response = await fetch("/api/expenses", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain; charset=UTF-8"
+                },
+                body: lines.join("\n"),
+                signal: AbortSignal.timeout(10000)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.status !== "saved") {
+                throw new Error(data.message || "Synchronisation failed.");
+            }
+
+            if (revision === expenseSyncRevision) {
+                expenseMessage.textContent =
+                    "Expense history synchronised with Java.";
+            }
+
+        } catch (error) {
+
+            if (revision === expenseSyncRevision) {
+                expenseMessage.textContent =
+                    "Expenses saved locally but not synchronised: " +
+                    error.message;
+            }
+
+        }
+
+    });
+
+    return expenseSyncQueue;
+}
         // Expense recording: collect raw inputs and display temporary records.
         // No deductions, forecasts or affordability calculations happen here.
         const expenseForm = document.getElementById("expenseForm");
@@ -1777,7 +1902,7 @@ document.getElementById("mainCategory")
             updateExpenseCategory();
             setExpenseFormVisible(false);
             renderExpenses();
-            expenseMessage.textContent = "Expense recorded for this session.";
+            syncExpenseHistory();
             toggleExpenseForm.focus();
         });
 
@@ -1825,7 +1950,7 @@ document.getElementById("mainCategory")
                         return record.id !== expense.id;
                     });
                     renderExpenses();
-                    expenseMessage.textContent = "Expense removed from this session.";
+                    syncExpenseHistory();
                     toggleExpenseForm.focus();
                 });
                 entry.append(meta, value, remove);
@@ -1978,7 +2103,11 @@ document.getElementById("mainCategory")
         const intelRefresh = intel("intelRefresh");
         let intelRevision = 0;
         let intelController = null;
-        const intelMetrics = {dashboardBudget:"estimatedSpendingBudget", dashboardProtected:"protectedSavings", dashboardForecast:"predictedExpenses"};
+        const intelMetrics = {
+    dashboardBudget: "estimatedBudget",
+    dashboardProtected: "protectedSavings",
+    dashboardForecast: "predictedExpenses"
+};
 
         function resetIntelligence(message = "Awaiting financial analysis from Java.") {
             intelRevision++;
@@ -2016,53 +2145,82 @@ document.getElementById("mainCategory")
         }
 
         function renderIntelligence(data) {
-            if (String(data.status).trim().toLowerCase() !== "success" || data.profileSynced !== true) {
-                intel("intelStatus").textContent = intelText(data.message, "Financial outlook pending. Your session profile is not yet synchronised with Java.");
-                return;
-            }
-            if (String(data.currency).toUpperCase() !== "MYR") throw new Error("The dashboard did not return MYR data.");
-            intel("intelPattern").textContent = intelText(data.spendingPattern, "Spending pattern not yet known");
-            intel("intelPatternAdvice").textContent = intelText(data.patternAdvice, "No additional spending-pattern guidance available.");
-            intel("intelConfidence").textContent = intelText(data.confidence);
-            intel("intelSource").textContent = intelText(data.forecastSource);
-            const weekly = Array.isArray(data.weeklySpending) && data.weeklySpending.length === 4
-                ? data.weeklySpending.map(webPurchaseNumber) : null;
-            const basis = intelText(data.weeklySpendingBasis, "");
-            if (weekly && weekly.every(value => value !== null && value >= 0) && basis) {
-                const max = Math.max(...weekly, 1);
-                for (let i = 0; i < 4; i++) {
-                    intel("intelWeekValue" + (i + 1)).textContent = formatMoney(weekly[i]);
-                    // Chart geometry only; no financial prediction is calculated in JavaScript.
-                    intel("intelWeekBar" + (i + 1)).style.height = (weekly[i] / max * 100) + "%";
-                }
-                intel("intelChart").dataset.ready = "true";
-                intel("intelChartBasis").textContent = basis;
-            }
-            const forecast = webPurchaseNumber(data.predictedExpenses);
-            const balance = webPurchaseNumber(data.projectedBalanceWithoutPurchase);
-            intel("intelExpenses").textContent = forecast !== null && forecast >= 0 ? formatMoney(forecast) : "Unavailable";
-            intel("intelBalance").textContent = balance === null ? "Unavailable" : formatMoney(balance);
-            if (balance !== null) intel("intelBalance").style.color = balance < 0 ? "#ed969a" : "var(--accent)";
-            const level = intelText(data.warningLevel, "").toUpperCase();
-            const titles = { LOW:"Low financial risk", MEDIUM:"Limited financial cushion", HIGH:"Financial pressure detected" };
-            if (Object.hasOwn(titles, level)) {
-                intel("intelWarning").dataset.level = level;
-                intel("intelWarningTitle").textContent = titles[level];
-            } else {
-                intel("intelWarningTitle").textContent = "Warning level unavailable";
-            }
-            intel("intelWarningMessage").textContent = intelText(data.warningMessage, "No warning explanation provided by Java.");
-            intel("intelInsight").textContent = intelText(data.aiExplanation, "AI insight unavailable. Java's outlook is shown independently.");
-            for (const [id, field] of Object.entries(intelMetrics)) {
-                const number = webPurchaseNumber(data[field]);
-                if (number !== null && (id === "dashboardBudget" || number >= 0)) {
-                    intel(id).textContent = formatMoney(number);
-                    intel(id).classList.remove("pending");
-                }
-            }
-            intel("intelBudgetNote").textContent = "Server-provided estimate, subject to your recorded financial information.";
-            intel("intelStatus").textContent = "Java financial outlook received.";
+
+    const basis = data.forecastBasis;
+    const hasForecast = basis === "HISTORY" ||
+                        basis === "QUESTIONNAIRE";
+
+    const sources = {
+        HISTORY: "Recorded spending history",
+        QUESTIONNAIRE: "Questionnaire estimate",
+        NONE: "Insufficient financial history"
+    };
+
+    intel("intelPattern").textContent =
+        intelText(data.spendingPattern);
+
+    intel("intelPatternAdvice").textContent =
+        intelText(data.advice);
+
+    intel("intelConfidence").textContent =
+        intelText(data.confidence);
+
+    intel("intelSource").textContent =
+        sources[basis] || "Unavailable";
+
+    for (const [id, field] of Object.entries(intelMetrics)) {
+
+        const value = webPurchaseNumber(data[field]);
+
+        if (value !== null &&
+            (id === "dashboardProtected" || hasForecast)) {
+
+            intel(id).textContent = formatMoney(value);
+            intel(id).classList.remove("pending");
+
+        } else {
+
+            intel(id).textContent = "Unavailable";
+            intel(id).classList.add("pending");
+
         }
+    }
+
+    const forecast = webPurchaseNumber(data.predictedExpenses);
+
+    intel("intelExpenses").textContent =
+        hasForecast && forecast !== null
+            ? formatMoney(forecast)
+            : "Insufficient data";
+
+    intel("intelBalance").textContent =
+        "Awaiting backend calculation";
+
+    intel("intelChartBasis").textContent =
+        "Weekly spending breakdown not yet available.";
+
+    intel("intelWarningTitle").textContent =
+        hasForecast
+            ? "Spending guidance"
+            : "Insufficient spending data";
+
+    intel("intelWarningMessage").textContent =
+        hasForecast
+            ? intelText(data.advice)
+            : "Provide an expense estimate or more spending history.";
+
+    intel("intelInsight").textContent =
+        intelText(data.aiExplanation,
+            "ILMU integration pending.");
+
+    intel("intelBudgetNote").textContent =
+        hasForecast
+            ? "Calculated by the Java financial intelligence engine."
+            : "More information is needed to estimate your budget.";
+
+    intel("intelStatus").textContent =
+        "Financial outlook successfully received from Java.";
+}
 
         async function refreshIntelligence() {
             resetIntelligence("Checking for a Java financial outlook…");
